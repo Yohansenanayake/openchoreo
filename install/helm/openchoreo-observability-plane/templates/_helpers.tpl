@@ -261,3 +261,30 @@ Parameters:
 {{- end -}}
 {{- printf "%s:%s" $repo (.image.tag | default .context.Chart.AppVersion) -}}
 {{- end }}
+
+{{/*
+A component's extraFiles as a ConfigMap named <name>-extra-files. Strings are written as
+they are, anything else with toYaml. Never tpl, so templates meant for other tools
+(such as {{.Token}}) reach the file unchanged.
+Usage: include "openchoreo-observability-plane.extraFilesConfigMap" (dict "context" . "name" "observer" "files" .Values.observer.extraFiles)
+*/}}
+{{- define "openchoreo-observability-plane.extraFilesConfigMap" -}}
+{{- if .files }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .name }}-extra-files
+  namespace: {{ .context.Release.Namespace }}
+  labels:
+    {{- include "openchoreo-observability-plane.componentLabels" (dict "context" .context "component" .name) | nindent 4 }}
+data:
+  {{- range $file, $content := .files }}
+  {{ $file }}: |
+    {{- if kindIs "string" $content }}
+    {{- $content | nindent 4 }}
+    {{- else }}
+    {{- toYaml $content | nindent 4 }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- end }}

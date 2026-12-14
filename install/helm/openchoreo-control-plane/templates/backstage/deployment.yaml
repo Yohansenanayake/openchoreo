@@ -17,7 +17,19 @@ spec:
       {{- include "openchoreo-control-plane.selectorLabels" . | nindent 6 }}
   template:
     metadata:
+      {{- if or .Values.backstage.extraFiles .Values.backstage.podAnnotations }}
+      annotations:
+        {{- with .Values.backstage.extraFiles }}
+        checksum/extra-files: {{ toYaml . | sha256sum }}
+        {{- end }}
+        {{- with .Values.backstage.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- end }}
       labels:
+        {{- with .Values.backstage.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
         app.kubernetes.io/component: backstage
         {{- include "openchoreo-control-plane.selectorLabels" . | nindent 8 }}
         {{- include "openchoreo-control-plane.platformIdentityLabels" . | nindent 8 }}
@@ -48,6 +60,10 @@ spec:
       {{- end }}
       {{- with .Values.backstage.podSecurityContext }}
       securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.backstage.initContainers }}
+      initContainers:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       containers:
@@ -243,6 +259,8 @@ spec:
             secretKeyRef:
               name: {{ .Values.backstage.secretName }}
               key: postgres-password
+              {{- /* optional for pgpass logins: with no password, node-postgres reads PGPASSFILE */}}
+              optional: true
         - name: POSTGRES_DB
           valueFrom:
             secretKeyRef:
@@ -334,6 +352,11 @@ spec:
       - name: extra-app-config
         configMap:
           name: {{ include "openchoreo-control-plane.backstage.name" . }}-extra-config
+      {{- end }}
+      {{- if .Values.backstage.extraFiles }}
+      - name: extra-files
+        configMap:
+          name: {{ include "openchoreo-control-plane.backstage.name" . }}-extra-files
       {{- end }}
       {{- with .Values.backstage.extraVolumes }}
       {{- toYaml . | nindent 6 }}

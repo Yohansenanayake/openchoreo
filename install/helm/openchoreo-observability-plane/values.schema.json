@@ -872,6 +872,34 @@
           "title": "extraEnvs",
           "type": "array"
         },
+        "extraFiles": {
+          "additionalProperties": true,
+          "default": {},
+          "description": "Files to deliver to FinOps agent pods, as a map of file name to content. A string is written as it is, anything else as YAML; neither is run through tpl. The chart puts them in a ConfigMap, offers it as the pod volume extra-files (mounted nowhere by default; mount it from initContainers or extraVolumeMounts), and restarts the pod when they change.",
+          "required": [],
+          "title": "extraFiles",
+          "type": "object"
+        },
+        "extraVolumeMounts": {
+          "default": [],
+          "description": "Extra volume mounts for the FinOps agent container",
+          "items": {
+            "required": [],
+            "type": "object"
+          },
+          "title": "extraVolumeMounts",
+          "type": "array"
+        },
+        "extraVolumes": {
+          "default": [],
+          "description": "Extra volumes for FinOps agent pods",
+          "items": {
+            "required": [],
+            "type": "object"
+          },
+          "title": "extraVolumes",
+          "type": "array"
+        },
         "http": {
           "additionalProperties": false,
           "description": "HTTPRoute configuration for the FinOps agent",
@@ -926,6 +954,16 @@
           "required": [],
           "title": "image",
           "type": "object"
+        },
+        "initContainers": {
+          "default": [],
+          "description": "Init containers for FinOps agent pods, including native sidecars (restartPolicy Always) such as a cloud auth plugin",
+          "items": {
+            "required": [],
+            "type": "object"
+          },
+          "title": "initContainers",
+          "type": "array"
         },
         "llmAuth": {
           "default": "api_key",
@@ -1022,6 +1060,16 @@
           "description": "OpenCost MCP Server URL",
           "title": "opencostMcpServerUrl",
           "type": "string"
+        },
+        "podAnnotations": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Annotations to add to FinOps agent pods, for example azure.workload.identity/skip-containers to keep the app container out of workload identity",
+          "required": [],
+          "title": "podAnnotations",
+          "type": "object"
         },
         "podLabels": {
           "additionalProperties": {
@@ -1651,6 +1699,34 @@
           "title": "extraEnvs",
           "type": "array"
         },
+        "extraFiles": {
+          "additionalProperties": true,
+          "default": {},
+          "description": "Files to deliver to Observer pods, as a map of file name to content. A string is written as it is, anything else as YAML; neither is run through tpl. The chart puts them in a ConfigMap, offers it as the pod volume extra-files (mounted nowhere by default; mount it from initContainers or extraVolumeMounts), and restarts the pod when they change.",
+          "required": [],
+          "title": "extraFiles",
+          "type": "object"
+        },
+        "extraVolumeMounts": {
+          "default": [],
+          "description": "Extra volume mounts for the Observer container",
+          "items": {
+            "required": [],
+            "type": "object"
+          },
+          "title": "extraVolumeMounts",
+          "type": "array"
+        },
+        "extraVolumes": {
+          "default": [],
+          "description": "Extra volumes for Observer pods",
+          "items": {
+            "required": [],
+            "type": "object"
+          },
+          "title": "extraVolumes",
+          "type": "array"
+        },
         "featurePreview": {
           "additionalProperties": false,
           "description": "Features available for evaluation and not recommended for production use. Each one states its own default; they may change or be removed, and are not covered by upgrade guarantees.",
@@ -1751,6 +1827,16 @@
           "title": "image",
           "type": "object"
         },
+        "initContainers": {
+          "default": [],
+          "description": "Init containers for Observer pods, including native sidecars (restartPolicy Always) such as a cloud auth plugin",
+          "items": {
+            "required": [],
+            "type": "object"
+          },
+          "title": "initContainers",
+          "type": "array"
+        },
         "internalService": {
           "additionalProperties": false,
           "description": "Kubernetes service configuration for the Observer internal API (v1alpha1 alert CRUD)",
@@ -1828,6 +1914,16 @@
           "description": "Optional OAuth2 scope to request in the client credentials token request",
           "title": "oauthScope",
           "type": "string"
+        },
+        "podAnnotations": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Annotations to add to Observer pods, for example azure.workload.identity/skip-containers to keep the app container out of workload identity",
+          "required": [],
+          "title": "podAnnotations",
+          "type": "object"
         },
         "podLabels": {
           "additionalProperties": {
@@ -2185,6 +2281,34 @@
           "title": "extraEnvs",
           "type": "array"
         },
+        "extraFiles": {
+          "additionalProperties": true,
+          "default": {},
+          "description": "Files to deliver to RCA agent pods, as a map of file name to content. A string is written as it is, anything else as YAML; neither is run through tpl. The chart puts them in a ConfigMap, offers it as the pod volume extra-files (mounted nowhere by default; mount it from initContainers or extraVolumeMounts), and restarts the pod when they change.",
+          "required": [],
+          "title": "extraFiles",
+          "type": "object"
+        },
+        "extraVolumeMounts": {
+          "default": [],
+          "description": "Extra volume mounts for the RCA agent container",
+          "items": {
+            "required": [],
+            "type": "object"
+          },
+          "title": "extraVolumeMounts",
+          "type": "array"
+        },
+        "extraVolumes": {
+          "default": [],
+          "description": "Extra volumes for RCA agent pods",
+          "items": {
+            "required": [],
+            "type": "object"
+          },
+          "title": "extraVolumes",
+          "type": "array"
+        },
         "http": {
           "additionalProperties": false,
           "description": "HTTPRoute configuration for the RCA agent",
@@ -2239,6 +2363,16 @@
           "required": [],
           "title": "image",
           "type": "object"
+        },
+        "initContainers": {
+          "default": [],
+          "description": "Init containers for RCA agent pods, including native sidecars (restartPolicy Always) such as a cloud auth plugin",
+          "items": {
+            "required": [],
+            "type": "object"
+          },
+          "title": "initContainers",
+          "type": "array"
         },
         "llm": {
           "additionalProperties": false,
@@ -2337,6 +2471,16 @@
           "description": "OpenChoreo API base URL used by rca-agent",
           "title": "openchoreoApiUrl",
           "type": "string"
+        },
+        "podAnnotations": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Annotations to add to RCA agent pods, for example azure.workload.identity/skip-containers to keep the app container out of workload identity",
+          "required": [],
+          "title": "podAnnotations",
+          "type": "object"
         },
         "podLabels": {
           "additionalProperties": {

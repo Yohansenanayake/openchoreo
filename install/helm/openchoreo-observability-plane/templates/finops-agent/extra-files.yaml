@@ -1,0 +1,3 @@
+{{- if .Values.finOpsAgent.enabled }}
+{{- include "openchoreo-observability-plane.extraFilesConfigMap" (dict "context" . "name" "finops-agent" "files" .Values.finOpsAgent.extraFiles) }}
+{{- end }}

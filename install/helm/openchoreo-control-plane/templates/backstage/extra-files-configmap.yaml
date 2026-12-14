@@ -1,0 +1,20 @@
+{{- if and .Values.backstage.enabled .Values.backstage.extraFiles }}
+{{- /* Never tpl: templates meant for other tools (such as {{.Token}}) reach the file unchanged. */}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "openchoreo-control-plane.backstage.name" . }}-extra-files
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "openchoreo-control-plane.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backstage
+data:
+  {{- range $file, $content := .Values.backstage.extraFiles }}
+  {{ $file }}: |
+    {{- if kindIs "string" $content }}
+    {{- $content | nindent 4 }}
+    {{- else }}
+    {{- toYaml $content | nindent 4 }}
+    {{- end }}
+  {{- end }}
+{{- end }}

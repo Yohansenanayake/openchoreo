@@ -1,0 +1,1 @@
+{{- include "openchoreo-observability-plane.extraFilesConfigMap" (dict "context" . "name" "observer" "files" .Values.observer.extraFiles) }}

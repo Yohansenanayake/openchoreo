@@ -751,6 +751,50 @@ observer:
   # default: {}
   # @schema
   podLabels: {}
+
+  # @schema
+  # type: object
+  # description: Annotations to add to Observer pods, for example azure.workload.identity/skip-containers to keep the app container out of workload identity
+  # additionalProperties:
+  #   type: string
+  # default: {}
+  # @schema
+  podAnnotations: {}
+
+  # @schema
+  # type: array
+  # description: Init containers for Observer pods, including native sidecars (restartPolicy Always) such as a cloud auth plugin
+  # items:
+  #   type: object
+  # default: []
+  # @schema
+  initContainers: []
+
+  # @schema
+  # type: array
+  # description: Extra volumes for Observer pods
+  # items:
+  #   type: object
+  # default: []
+  # @schema
+  extraVolumes: []
+
+  # @schema
+  # type: array
+  # description: Extra volume mounts for the Observer container
+  # items:
+  #   type: object
+  # default: []
+  # @schema
+  extraVolumeMounts: []
+
+  # @schema
+  # type: object
+  # description: Files to deliver to Observer pods, as a map of file name to content. A string is written as it is, anything else as YAML; neither is run through tpl. The chart puts them in a ConfigMap, offers it as the pod volume extra-files (mounted nowhere by default; mount it from initContainers or extraVolumeMounts), and restarts the pod when they change.
+  # additionalProperties: true
+  # default: {}
+  # @schema
+  extraFiles: {}
   # @schema
   # type: object
   # description: CORS configuration for the Observer service
@@ -1874,6 +1918,50 @@ rca:
 
   # @schema
   # type: object
+  # description: Annotations to add to RCA agent pods, for example azure.workload.identity/skip-containers to keep the app container out of workload identity
+  # additionalProperties:
+  #   type: string
+  # default: {}
+  # @schema
+  podAnnotations: {}
+
+  # @schema
+  # type: array
+  # description: Init containers for RCA agent pods, including native sidecars (restartPolicy Always) such as a cloud auth plugin
+  # items:
+  #   type: object
+  # default: []
+  # @schema
+  initContainers: []
+
+  # @schema
+  # type: array
+  # description: Extra volumes for RCA agent pods
+  # items:
+  #   type: object
+  # default: []
+  # @schema
+  extraVolumes: []
+
+  # @schema
+  # type: array
+  # description: Extra volume mounts for the RCA agent container
+  # items:
+  #   type: object
+  # default: []
+  # @schema
+  extraVolumeMounts: []
+
+  # @schema
+  # type: object
+  # description: Files to deliver to RCA agent pods, as a map of file name to content. A string is written as it is, anything else as YAML; neither is run through tpl. The chart puts them in a ConfigMap, offers it as the pod volume extra-files (mounted nowhere by default; mount it from initContainers or extraVolumeMounts), and restarts the pod when they change.
+  # additionalProperties: true
+  # default: {}
+  # @schema
+  extraFiles: {}
+
+  # @schema
+  # type: object
   # description: Authorization configuration for RCA agent
   # @schema
   authz:
@@ -2225,6 +2313,50 @@ finOpsAgent:
   # default: {}
   # @schema
   podLabels: {}
+
+  # @schema
+  # type: object
+  # description: Annotations to add to FinOps agent pods, for example azure.workload.identity/skip-containers to keep the app container out of workload identity
+  # additionalProperties:
+  #   type: string
+  # default: {}
+  # @schema
+  podAnnotations: {}
+
+  # @schema
+  # type: array
+  # description: Init containers for FinOps agent pods, including native sidecars (restartPolicy Always) such as a cloud auth plugin
+  # items:
+  #   type: object
+  # default: []
+  # @schema
+  initContainers: []
+
+  # @schema
+  # type: array
+  # description: Extra volumes for FinOps agent pods
+  # items:
+  #   type: object
+  # default: []
+  # @schema
+  extraVolumes: []
+
+  # @schema
+  # type: array
+  # description: Extra volume mounts for the FinOps agent container
+  # items:
+  #   type: object
+  # default: []
+  # @schema
+  extraVolumeMounts: []
+
+  # @schema
+  # type: object
+  # description: Files to deliver to FinOps agent pods, as a map of file name to content. A string is written as it is, anything else as YAML; neither is run through tpl. The chart puts them in a ConfigMap, offers it as the pod volume extra-files (mounted nowhere by default; mount it from initContainers or extraVolumeMounts), and restarts the pod when they change.
+  # additionalProperties: true
+  # default: {}
+  # @schema
+  extraFiles: {}
 
   # @schema
   # type: string
