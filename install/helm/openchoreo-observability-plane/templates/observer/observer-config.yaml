@@ -77,3 +77,4 @@ data:
   FINOPS_ADAPTER_TIMEOUT: {{ .Values.observer.finOpsAdapter.timeout | default "30s" | quote }}
   FINOPS_AGENT_ENABLED: {{ .Values.finOpsAgent.enabled | default false | quote }}
   FINOPS_AGENT_URL: "http://finops-agent:{{ .Values.finOpsAgent.service.port | default 8080 }}"
+{{- include "openchoreo-observability-plane.extraFilesConfigMap" (dict "context" . "name" "observer" "files" .Values.observer.extraFiles) }}

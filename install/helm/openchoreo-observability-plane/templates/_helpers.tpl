@@ -266,10 +266,13 @@ Parameters:
 A component's extraFiles as a ConfigMap named <name>-extra-files. Strings are written as
 they are, anything else with toYaml. Never tpl, so templates meant for other tools
 (such as {{.Token}}) reach the file unchanged.
+Include it at the end of the component's config template, so its checksum/config covers it.
+It starts with "---" and renders nothing without files, so that checksum stays unchanged.
 Usage: include "openchoreo-observability-plane.extraFilesConfigMap" (dict "context" . "name" "observer" "files" .Values.observer.extraFiles)
 */}}
 {{- define "openchoreo-observability-plane.extraFilesConfigMap" -}}
 {{- if .files }}
+---
 apiVersion: v1
 kind: ConfigMap
 metadata:

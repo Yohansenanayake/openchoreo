@@ -19,8 +19,8 @@ spec:
     metadata:
       {{- if or .Values.backstage.extraFiles .Values.backstage.podAnnotations }}
       annotations:
-        {{- with .Values.backstage.extraFiles }}
-        checksum/extra-files: {{ toYaml . | sha256sum }}
+        {{- if .Values.backstage.extraFiles }}
+        checksum/config: {{ include (print $.Template.BasePath "/backstage/extra-files-configmap.yaml") . | sha256sum }}
         {{- end }}
         {{- with .Values.backstage.podAnnotations }}
         {{- toYaml . | nindent 8 }}

@@ -27,9 +27,6 @@ spec:
       annotations:
         checksum/config: {{ include (print $.Template.BasePath "/observer/observer-config.yaml") . | sha256sum }}
         checksum/observer-auth-config: {{ include (print $.Template.BasePath "/observer/observer-auth-configmap.yaml") . | sha256sum }}
-        {{- with .Values.observer.extraFiles }}
-        checksum/extra-files: {{ toYaml . | sha256sum }}
-        {{- end }}
         {{- with .Values.observer.podAnnotations }}
         {{- toYaml . | nindent 8 }}
         {{- end }}

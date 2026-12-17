@@ -1,3 +1,0 @@
-{{- if .Values.rca.enabled }}
-{{- include "openchoreo-observability-plane.extraFilesConfigMap" (dict "context" . "name" .Values.rca.name "files" .Values.rca.extraFiles) }}
-{{- end }}

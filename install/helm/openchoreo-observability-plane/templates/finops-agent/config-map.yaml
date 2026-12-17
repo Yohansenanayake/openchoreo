@@ -43,4 +43,5 @@ data:
   REMEDIATION_ENABLED: {{ .Values.finOpsAgent.remediationEnabled | default false | quote }}
   REPORT_BACKEND: {{ .Values.finOpsAgent.reportBackend | quote }}
   TLS_INSECURE_SKIP_VERIFY: {{ .Values.finOpsAgent.tlsInsecureSkipVerify | quote }}
+{{- include "openchoreo-observability-plane.extraFilesConfigMap" (dict "context" . "name" "finops-agent" "files" .Values.finOpsAgent.extraFiles) }}
 {{- end }}

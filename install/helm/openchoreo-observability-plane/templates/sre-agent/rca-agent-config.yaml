@@ -40,4 +40,5 @@ data:
   {{- if .Values.rca.cors.allowedOrigins }}
   CORS_ALLOWED_ORIGINS: {{ join "," .Values.rca.cors.allowedOrigins | quote }}
   {{- end }}
+{{- include "openchoreo-observability-plane.extraFilesConfigMap" (dict "context" . "name" .Values.rca.name "files" .Values.rca.extraFiles) }}
 {{- end }}
