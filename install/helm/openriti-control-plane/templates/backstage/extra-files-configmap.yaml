@@ -1,0 +1,15 @@
+{{- if and .Values.backstage.enabled .Values.backstage.extraFiles }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "openriti-control-plane.backstage.name" . }}-extra-files
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "openriti-control-plane.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backstage
+data:
+  {{- range $name, $content := .Values.backstage.extraFiles }}
+  {{- /* toYaml drops the final newline, which a trailing block string needs */}}
+  {{- toYaml (dict $name (kindIs "string" $content | ternary $content (toYaml $content | printf "%s\n"))) | nindent 2 }}
+  {{- end }}
+{{- end -}}
