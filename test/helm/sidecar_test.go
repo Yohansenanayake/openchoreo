@@ -8,7 +8,6 @@ import (
 	"bytes"
 	"errors"
 	"io"
-	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -182,37 +181,43 @@ func TestSidecar_NothingByDefault(t *testing.T) {
 }
 
 // TestExtraFiles_KeepTheirContent checks that text comes back exactly as
-// written, and that YAML values keep a trailing block string's newline.
+// written, and that YAML values keep a trailing block string's newline. Each
+// file is also rendered alone, because Helm trims the end of a manifest and
+// another file after it would hide that.
 func TestExtraFiles_KeepTheirContent(t *testing.T) {
-	text := map[string]string{
-		"a.txt": "  indented\n{{ .Token }}\n",
-		"b.txt": "no final newline",
-		"c.txt": "blank lines\n\n\n",
-		"d.txt": "",
+	files := map[string]any{
+		"indented.txt":         "  indented\n{{ .Token }}\n",
+		"no-final-newline.txt": "x",
+		"blank-lines.txt":      "x\n\n\n",
+		"empty.txt":            "",
+		"object.yaml":          map[string]any{"list": []any{"x"}, "template": "line one\nline two\n"},
 	}
-	object := map[string]any{"list": []any{"x"}, "template": "line one\nline two\n"}
+	cases := map[string]map[string]any{"together": files}
+	for name, content := range files {
+		cases[name] = map[string]any{name: content}
+	}
 
 	for key, component := range sidecarComponents {
-		t.Run(key, func(t *testing.T) {
-			files := map[string]any{"z.yaml": object}
-			for name, content := range text {
-				files[name] = content
-			}
-			rendered := renderWithSettings(t, component.chart, key, map[string]any{"extraFiles": files})
+		for name, want := range cases {
+			t.Run(key+"/"+name, func(t *testing.T) {
+				rendered := renderWithSettings(t, component.chart, key, map[string]any{"extraFiles": want})
 
-			got := maps.Clone(rendered.configMaps[component.name+"-extra-files"].Data)
-			var gotObject map[string]any
-			if err := yaml.Unmarshal([]byte(got["z.yaml"]), &gotObject); err != nil {
-				t.Fatalf("z.yaml is not valid YAML: %v\n%s", err, got["z.yaml"])
-			}
-			if diff := cmp.Diff(object, gotObject); diff != "" {
-				t.Errorf("z.yaml (-want +got):\n%s", diff)
-			}
-			delete(got, "z.yaml")
-			if diff := cmp.Diff(text, got); diff != "" {
-				t.Errorf("text files (-want +got):\n%s", diff)
-			}
-		})
+				got := map[string]any{}
+				for file, content := range rendered.configMaps[component.name+"-extra-files"].Data {
+					got[file] = content
+					if _, isText := want[file].(string); !isText {
+						var object map[string]any
+						if err := yaml.Unmarshal([]byte(content), &object); err != nil {
+							t.Fatalf("%s is not valid YAML: %v\n%s", file, err, content)
+						}
+						got[file] = object
+					}
+				}
+				if diff := cmp.Diff(want, got); diff != "" {
+					t.Errorf("files (-want +got):\n%s", diff)
+				}
+			})
+		}
 	}
 }
 

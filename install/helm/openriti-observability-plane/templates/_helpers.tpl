@@ -146,8 +146,9 @@ metadata:
     {{- include "openriti-observability-plane.componentLabels" (dict "context" .context "component" .component) | nindent 4 }}
 data:
   {{- range $name, $content := .files }}
-  {{- /* toYaml drops the final newline, which a trailing block string needs */}}
-  {{- toYaml (dict $name (kindIs "string" $content | ternary $content (toYaml $content | printf "%s\n"))) | nindent 2 }}
+  {{- /* Quoted, because Helm 3 trims blank lines from the end of a manifest.
+         toYaml drops the final newline, which a trailing block string needs. */}}
+  {{ $name | quote }}: {{ kindIs "string" $content | ternary $content (toYaml $content | printf "%s\n") | quote }}
   {{- end }}
 {{- end }}
 {{- end }}
